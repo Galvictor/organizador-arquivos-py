@@ -37,7 +37,14 @@ if not pasta_destino_base.exists():
 # ---------------------------
 extensoes = [
     ".pdf", ".jpg", ".jpeg", ".png", ".gif",
-    ".doc", ".docx", ".xls", ".xlsx", ".txt"
+    ".doc", ".docx", ".xls", ".xlsx", ".txt",
+    ".mp4", ".avi", ".mov", ".wmv", ".flv", ".mkv", ".webm",
+    ".mp3", ".wav", ".flac", ".aac", ".ogg", ".wma",
+    ".json", ".xml", ".yaml", ".yml",
+    ".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz",
+    ".mp3", ".wav", ".flac", ".aac", ".ogg", ".wma",
+    ".json", ".xml", ".yaml", ".yml",
+    ".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz",
 ]
 
 arquivos = [
@@ -71,7 +78,18 @@ for arq in arquivos:
 print(f"\n📊 Total: {len(arquivos)} arquivos, {formatar_tamanho(total_tamanho)}")
 
 # ---------------------------
-# 4. Perguntar se vai mover ou copiar
+# 4. Perguntar tipo de organização
+# ---------------------------
+print("\n📁 Escolha o tipo de organização:")
+print("   [D] Por data (ano/mês)")
+print("   [T] Por tipo de arquivo (imagens, pdfs, docs, etc.)")
+
+tipo_org = ""
+while tipo_org not in ["d", "t"]:
+    tipo_org = input("\nDigite D para data ou T para tipo: ").strip().lower()
+
+# ---------------------------
+# 5. Perguntar se vai mover ou copiar
 # ---------------------------
 acao = ""
 while acao not in ["m", "c"]:
@@ -86,7 +104,7 @@ if confirmacao != 's':
     exit()
 
 # ---------------------------
-# 6. Organizar por ano/mês
+# 6. Organizar arquivos
 # ---------------------------
 print(f"\n🚀 Iniciando {'movimentação' if acao == 'm' else 'cópia'} de {len(arquivos)} arquivos...")
 print("=" * 60)
@@ -101,13 +119,37 @@ for i, arquivo in enumerate(arquivos, 1):
     barra = "█" * int(percentual / 5) + "░" * (20 - int(percentual / 5))
     print(f"\r📁 [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Processando: {arquivo.name}", end="", flush=True)
     
-    timestamp = arquivo.stat().st_mtime
-    data = datetime.fromtimestamp(timestamp)
-    ano = str(data.year)
-    mes = str(data.month).zfill(2)
+    # Determinar pasta destino baseada no tipo de organização
+    if tipo_org == "d":
+        # Organização por data (ano/mês)
+        timestamp = arquivo.stat().st_mtime
+        data = datetime.fromtimestamp(timestamp)
+        ano = str(data.year)
+        mes = str(data.month).zfill(2)
+        pasta_final = pasta_destino_base / ano / mes
+    else:
+        # Organização por tipo de arquivo
+        extensao = arquivo.suffix.lower()
+        if extensao in ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.webp']:
+            pasta_final = pasta_destino_base / "Imagens"
+        elif extensao in ['.pdf']:
+            pasta_final = pasta_destino_base / "PDFs"
+        elif extensao in ['.doc', '.docx']:
+            pasta_final = pasta_destino_base / "Documentos"
+        elif extensao in ['.xls', '.xlsx', '.csv']:
+            pasta_final = pasta_destino_base / "Planilhas"
+        elif extensao in ['.txt', '.rtf', '.md']:
+            pasta_final = pasta_destino_base / "Textos"
+        elif extensao in ['.mp4', '.avi', '.mov', '.wmv', '.flv', '.mkv', '.webm']:
+            pasta_final = pasta_destino_base / "Vídeos"
+        elif extensao in ['.mp3', '.wav', '.flac', '.aac', '.ogg', '.wma']:
+            pasta_final = pasta_destino_base / "Áudios"
+        elif extensao in ['.json', '.xml', '.yaml', '.yml']:
+            pasta_final = pasta_destino_base / "JSONs"
+        else:
+            pasta_final = pasta_destino_base / "Outros"
 
     # Criar a pasta destino final
-    pasta_final = pasta_destino_base / ano / mes
     pasta_final.mkdir(parents=True, exist_ok=True)
 
     novo_caminho = pasta_final / arquivo.name
@@ -149,6 +191,7 @@ if erros > 0:
     print(f"   ❌ Arquivos com erro: {erros}")
 print(f"   📂 Pasta de destino: {pasta_destino_base}")
 print(f"   🎯 Ação realizada: {'Movimentação' if acao == 'm' else 'Cópia'}")
+print(f"   📁 Organização: {'Por data (ano/mês)' if tipo_org == 'd' else 'Por tipo de arquivo'}")
 
 if erros == 0:
     print("\n🎉 Organização concluída com sucesso!")
