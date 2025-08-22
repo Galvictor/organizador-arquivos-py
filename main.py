@@ -153,6 +153,10 @@ for i, arquivo in enumerate(arquivos, 1):
             pasta_final = pasta_destino_base / "Executáveis"
         elif extensao in ['.wpress']:
             pasta_final = pasta_destino_base / "WordPress"
+        elif extensao in ['.sql']:
+            pasta_final = pasta_destino_base / "Bancos de Dados"
+        elif extensao in ['.mbz']:
+            pasta_final = pasta_destino_base / "Moodle"
         else:
             pasta_final = pasta_destino_base / "Outros"
 
