@@ -1,5 +1,6 @@
 import os
 import shutil
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -133,6 +134,9 @@ for i, arquivo in enumerate(arquivos, 1):
     except Exception as e:
         erros += 1
         print(f"\r{' ' * 100}\r❌ Erro ao processar: {arquivo.name} - {e}")
+    
+    # Sleep para visualizar o progresso (comentar esta linha para velocidade normal)
+    time.sleep(0.25)
 
 # Limpar a linha de progresso e mostrar resumo
 print(f"\r{' ' * 100}\r", end="")
