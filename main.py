@@ -90,8 +90,12 @@ if confirmacao != 's':
 print(f"\n🚀 Iniciando {'movimentação' if acao == 'm' else 'cópia'} de {len(arquivos)} arquivos...")
 print("=" * 60)
 
+# Contadores para estatísticas
+sucessos = 0
+erros = 0
+
 for i, arquivo in enumerate(arquivos, 1):
-    # Mostrar progresso
+    # Mostrar progresso atual
     percentual = (i / len(arquivos)) * 100
     barra = "█" * int(percentual / 5) + "░" * (20 - int(percentual / 5))
     print(f"\r📁 [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Processando: {arquivo.name}", end="", flush=True)
@@ -122,14 +126,27 @@ for i, arquivo in enumerate(arquivos, 1):
     try:
         if acao == "m":
             shutil.move(str(arquivo), str(novo_caminho))
-            print(f"\r✅ [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Movido: {arquivo.name}")
+            sucessos += 1
         else:
             shutil.copy2(str(arquivo), str(novo_caminho))
-            print(f"\r✅ [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Copiado: {arquivo.name}")
+            sucessos += 1
     except Exception as e:
-        print(f"\r❌ [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Erro ao processar: {arquivo.name} - {e}")
+        erros += 1
+        print(f"\r{' ' * 100}\r❌ Erro ao processar: {arquivo.name} - {e}")
+
+# Limpar a linha de progresso e mostrar resumo
+print(f"\r{' ' * 100}\r", end="")
+print(f"\n✅ [{barra}] {len(arquivos)}/{len(arquivos)} (100.0%) - Concluído!")
 
 print("\n" + "=" * 60)
+print("\n📊 RESUMO DA OPERAÇÃO:")
+print(f"   ✅ Arquivos processados com sucesso: {sucessos}")
+if erros > 0:
+    print(f"   ❌ Arquivos com erro: {erros}")
+print(f"   📂 Pasta de destino: {pasta_destino_base}")
+print(f"   🎯 Ação realizada: {'Movimentação' if acao == 'm' else 'Cópia'}")
 
-print("\n🎉 Organização concluída com sucesso!")
-print(f"📂 Arquivos organizados em: {pasta_destino_base}")
+if erros == 0:
+    print("\n🎉 Organização concluída com sucesso!")
+else:
+    print(f"\n⚠️  Organização concluída com {erros} erro(s). Verifique os arquivos com problema acima.")
