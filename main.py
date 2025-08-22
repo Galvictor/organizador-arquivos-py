@@ -87,7 +87,15 @@ if confirmacao != 's':
 # ---------------------------
 # 6. Organizar por ano/mês
 # ---------------------------
-for arquivo in arquivos:
+print(f"\n🚀 Iniciando {'movimentação' if acao == 'm' else 'cópia'} de {len(arquivos)} arquivos...")
+print("=" * 60)
+
+for i, arquivo in enumerate(arquivos, 1):
+    # Mostrar progresso
+    percentual = (i / len(arquivos)) * 100
+    barra = "█" * int(percentual / 5) + "░" * (20 - int(percentual / 5))
+    print(f"\r📁 [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Processando: {arquivo.name}", end="", flush=True)
+    
     timestamp = arquivo.stat().st_mtime
     data = datetime.fromtimestamp(timestamp)
     ano = str(data.year)
@@ -102,21 +110,26 @@ for arquivo in arquivos:
     # Evitar sobrescrever
     if novo_caminho.exists():
         base, ext = os.path.splitext(arquivo.name)
-        i = 1
+        i_arquivo = 1
         while True:
-            novo_nome = f"{base}_{i}{ext}"
+            novo_nome = f"{base}_{i_arquivo}{ext}"
             novo_caminho = pasta_final / novo_nome
             if not novo_caminho.exists():
                 break
-            i += 1
+            i_arquivo += 1
 
     # Escolha do usuário: mover ou copiar
-    if acao == "m":
-        shutil.move(str(arquivo), str(novo_caminho))
-        print(f"✅ Movido: {arquivo.name} → {pasta_final.relative_to(pasta_destino_base)}")
-    else:
-        shutil.copy2(str(arquivo), str(novo_caminho))
-        print(f"✅ Copiado: {arquivo.name} → {pasta_final.relative_to(pasta_destino_base)}")
+    try:
+        if acao == "m":
+            shutil.move(str(arquivo), str(novo_caminho))
+            print(f"\r✅ [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Movido: {arquivo.name}")
+        else:
+            shutil.copy2(str(arquivo), str(novo_caminho))
+            print(f"\r✅ [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Copiado: {arquivo.name}")
+    except Exception as e:
+        print(f"\r❌ [{barra}] {i}/{len(arquivos)} ({percentual:.1f}%) - Erro ao processar: {arquivo.name} - {e}")
+
+print("\n" + "=" * 60)
 
 print("\n🎉 Organização concluída com sucesso!")
 print(f"📂 Arquivos organizados em: {pasta_destino_base}")
