@@ -37,7 +37,7 @@ if not pasta_destino_base.exists():
 # ---------------------------
 extensoes = [
     ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".psd",".svg",
-    ".wpress",".exe"
+    ".wpress",".exe",".mbz",".sql",".msi",
     ".doc", ".docx", ".xls", ".xlsx", ".txt", ".csv",
     ".mp4", ".avi", ".mov", ".wmv", ".flv", ".mkv", ".webm",
     ".mp3", ".wav", ".flac", ".aac", ".ogg", ".wma",
@@ -131,7 +131,7 @@ for i, arquivo in enumerate(arquivos, 1):
     else:
         # Organização por tipo de arquivo
         extensao = arquivo.suffix.lower()
-        if extensao in ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.webp']:
+        if extensao in ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.webp', '.psd', '.svg']:
             pasta_final = pasta_destino_base / "Imagens"
         elif extensao in ['.pdf']:
             pasta_final = pasta_destino_base / "PDFs"
@@ -147,6 +147,12 @@ for i, arquivo in enumerate(arquivos, 1):
             pasta_final = pasta_destino_base / "Áudios"
         elif extensao in ['.json', '.xml', '.yaml', '.yml']:
             pasta_final = pasta_destino_base / "JSONs"
+        elif extensao in ['.zip', '.rar', '.7z', '.tar', '.gz', '.bz2', '.xz']:
+            pasta_final = pasta_destino_base / "Compactados"
+        elif extensao in ['.exe', '.msi', '.bat', '.cmd', '.com']:
+            pasta_final = pasta_destino_base / "Executáveis"
+        elif extensao in ['.wpress']:
+            pasta_final = pasta_destino_base / "WordPress"
         else:
             pasta_final = pasta_destino_base / "Outros"
 
