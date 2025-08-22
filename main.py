@@ -36,15 +36,16 @@ if not pasta_destino_base.exists():
 # 3. Listar arquivos elegíveis
 # ---------------------------
 extensoes = [
-    ".pdf", ".jpg", ".jpeg", ".png", ".gif",
-    ".doc", ".docx", ".xls", ".xlsx", ".txt",
+    ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".psd",".svg",
+    ".wpress",".exe"
+    ".doc", ".docx", ".xls", ".xlsx", ".txt", ".csv",
     ".mp4", ".avi", ".mov", ".wmv", ".flv", ".mkv", ".webm",
     ".mp3", ".wav", ".flac", ".aac", ".ogg", ".wma",
     ".json", ".xml", ".yaml", ".yml",
     ".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz",
     ".mp3", ".wav", ".flac", ".aac", ".ogg", ".wma",
     ".json", ".xml", ".yaml", ".yml",
-    ".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz",
+    ".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz"
 ]
 
 arquivos = [
