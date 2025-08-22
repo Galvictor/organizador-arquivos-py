@@ -6,7 +6,7 @@ from pathlib import Path
 # ---------------------------
 # 1. Solicitar diretório de origem
 # ---------------------------
-origem_str = input("Digite o caminho completo da pasta que deseja organizar: ").strip()
+origem_str = input("Digite o caminho completo da pasta que deseja organizar: ").strip().strip('"').strip("'")
 pasta_origem = Path(origem_str)
 
 if not pasta_origem.exists() or not pasta_origem.is_dir():
@@ -19,7 +19,7 @@ if not pasta_origem.exists() or not pasta_origem.is_dir():
 print("\nAgora informe onde deseja salvar os arquivos organizados.")
 print("💡 Se deixar vazio, será criada a pasta 'Organizados' dentro do diretório de origem.")
 
-destino_str = input("Digite o caminho da pasta de destino: ").strip()
+destino_str = input("Digite o caminho da pasta de destino: ").strip().strip('"').strip("'")
 
 if destino_str:
     pasta_destino_base = Path(destino_str)
