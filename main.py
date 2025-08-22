@@ -48,9 +48,26 @@ if not arquivos:
     print("📂 Nenhum arquivo com as extensões especificadas foi encontrado nessa pasta.")
     exit()
 
+def formatar_tamanho(tamanho_bytes):
+    """Converte bytes para formato legível (KB, MB, GB)"""
+    if tamanho_bytes < 1024:
+        return f"{tamanho_bytes} B"
+    elif tamanho_bytes < 1024 * 1024:
+        return f"{tamanho_bytes / 1024:.1f} KB"
+    elif tamanho_bytes < 1024 * 1024 * 1024:
+        return f"{tamanho_bytes / (1024 * 1024):.1f} MB"
+    else:
+        return f"{tamanho_bytes / (1024 * 1024 * 1024):.1f} GB"
+
 print("\n🔎 Arquivos que serão organizados:")
+total_tamanho = 0
 for arq in arquivos:
-    print("  -", arq.name)
+    tamanho = arq.stat().st_size
+    total_tamanho += tamanho
+    tamanho_formatado = formatar_tamanho(tamanho)
+    print(f"  - {arq.name} ({tamanho_formatado})")
+
+print(f"\n📊 Total: {len(arquivos)} arquivos, {formatar_tamanho(total_tamanho)}")
 
 # ---------------------------
 # 4. Perguntar se vai mover ou copiar
